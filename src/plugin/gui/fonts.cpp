@@ -24,13 +24,13 @@ auto plugin::gui::fonts_initializer::assign_fonts() -> void {
     static constexpr std::size_t icon_font_index = 3;
     static constexpr std::initializer_list<std::initializer_list<std::uint8_t>> fonts_bytes = {
         {
-#embed "../../../resources/notosans-regular.ttf"
+#embed "../../../resources/manrope-regular.ttf"
         },
         {
-#embed "../../../resources/notosans-bold.ttf"
+#embed "../../../resources/manrope-bold.ttf"
         },
         {
-#embed "../../../resources/notosans-light.ttf"
+#embed "../../../resources/manrope-light.ttf"
         },
         {
 #embed "../../../resources/coolicons.ttf"
