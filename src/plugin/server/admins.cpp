@@ -150,7 +150,7 @@ auto plugin::server::admins::update_admins(const std::string_view& dialog_text) 
                 user_information["level"] = level;
             }
 
-            list.push_back({ nickname, id, level });
+            add_connected_admin({ nickname, id, level });
         }
     }
 }
