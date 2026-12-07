@@ -1,5 +1,21 @@
 [
   {
+    "name": "Gambit Launcher (Dark)",
+    "author": "gambit-rp.com (port: DEV_defaultzone)",
+    "theme": {
+      "interface_colors": {
+        "surface": [ "FF372823", "FF43312B" ],
+        "text": [ "FFF8F3F1", "FFB8A59F" ],
+        "overlay": [ "FF523E37", "FF4F3C36", "FF6E554D" ]
+      },
+      "accent_colors": {
+        "red": "FF625AC9",
+        "green": "FF8EC073",
+        "yellow": "FF1D8EDF"
+      }
+    }
+  },
+  {
     "name": "Catppuccin Latte",
     "author": "Catppuccin (port: DEV_defaultzone)",
     "theme": {

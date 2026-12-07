@@ -161,7 +161,7 @@ auto plugin::gui::style::set_color(ImGuiStyle& style, ImGuiCol color_index, cons
 }
 
 auto plugin::gui::style::get_saved_theme() -> nlohmann::json& {
-    return (*configuration)["internal"]["theme"];
+    return (*configuration)["internal"]["_theme"];
 }
 
 auto plugin::gui::style::apply_theme(const theme_t& theme) -> void {

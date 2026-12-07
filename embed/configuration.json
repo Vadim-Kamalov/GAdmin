@@ -296,15 +296,15 @@
 
         "windows_customization": {},
         "hotkeys": {},
-        "theme": {
+        "_theme": {
             "interface_colors": {
-                "surface": [ "FF2E1E1E", "FF251818" ],
-                "text": [ "FFF4D6CD", "FFDEC2BA" ],
-                "overlay": [ "FF443231", "FF5A4745", "FF705B58" ]
+                "surface": [ "FF372823", "FF43312B" ],
+                "text": [ "FFF8F3F1", "FFB8A59F" ],
+                "overlay": [ "FF523E37", "FF4F3C36", "FF6E554D" ]
             },
             "accent_colors": {
-                "red": "FFA88BF3",
-                "green": "FFA1E3A6",
+                "red": "FF625AC9",
+                "green": "FF8EC073",
                 "yellow": "FFAFE2F9"
             }
         },
