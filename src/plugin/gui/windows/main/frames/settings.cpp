@@ -51,10 +51,6 @@ std::unordered_map<std::string, std::function<void(bool&)>> plugin::gui::windows
             return;
 
         cheats::wallhack::toggle(state);
-    }},
-
-    { "cheats::wallhack::custom_render", [](bool&) {
-        cheats::wallhack::update();
     }}
 }; // std::unordered_map<std::string, std::function<void(bool&)>> plugin::gui::windows::main::frames::settings::toggle_events
 

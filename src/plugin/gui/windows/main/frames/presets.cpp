@@ -168,12 +168,8 @@ auto plugin::gui::windows::main::frames::presets::apply_preset(const nlohmann::j
     // preset and its hotkey desyncs (a disabled-by-preset wallhack stays rendered and its
     // toggle gets blocked by the `use` gate). Mirror the settings toggle: switch the active
     // state only on /alogin, but always refresh the renderers for `custom_render` changes.
-    if (settings.contains("cheats") && settings.at("cheats").contains("wallhack")) {
-        if (server::user::is_on_alogin())
-            cheats::wallhack::toggle((*configuration)["cheats"]["wallhack"]["use"].get<bool>());
-        else
-            cheats::wallhack::update();
-    }
+    if (settings.contains("cheats") && settings.at("cheats").contains("wallhack") && server::user::is_on_alogin())
+        cheats::wallhack::toggle((*configuration)["cheats"]["wallhack"]["use"].get<bool>());
 
     configuration->save();
 }

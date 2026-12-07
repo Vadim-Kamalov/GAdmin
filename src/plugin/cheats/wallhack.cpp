@@ -18,6 +18,7 @@
 
 #include "plugin/cheats/wallhack.h"
 #include "plugin/samp/core/net_game.h"
+#include "plugin/server/spectator.h"
 #include "plugin/gui/icon.h"
 #include "plugin/gui/notify.h"
 #include "plugin/samp/player.h"
@@ -25,41 +26,8 @@
 #include "plugin/game/game.h"
 #include "plugin/plugin.h"
 
-auto plugin::cheats::wallhack::enable() -> void {
-    cheat_active = true;
-    update();
-}
-
-auto plugin::cheats::wallhack::disable() -> void {
-    cheat_active = false;
-    update();
-}
-
 auto plugin::cheats::wallhack::toggle(bool when) -> void {
-    if (when)
-        enable();
-    else
-        disable();
-}
-
-auto plugin::cheats::wallhack::update() -> void {
-    auto& cheat_configuration = (*configuration)["cheats"]["wallhack"];
-    auto server_settings = samp::net_game::get_server_settings();
-
-    if (cheat_configuration["custom_render"]) {
-        server_settings.set_name_tags_render_state(!cheat_active);
-
-        if (server_settings.get_name_tags_render_distance() == max_render_distance) {
-            server_settings.set_name_tags_render_behind_wall(false);
-            server_settings.set_name_tags_render_distance(SERVER_NAME_TAGS_DISTANCE);
-        }
-
-        return;
-    }
-
-    server_settings.set_name_tags_render_state(true);
-    server_settings.set_name_tags_render_behind_wall(!cheat_active);
-    server_settings.set_name_tags_render_distance((cheat_active) ? max_render_distance : SERVER_NAME_TAGS_DISTANCE);
+    cheat_active = when;
 }
 
 auto plugin::cheats::wallhack::hotkey_callback(gui::hotkey& hotkey) -> void {
@@ -153,10 +121,9 @@ auto plugin::cheats::wallhack::register_hotkeys(types::not_null<gui::hotkey_hand
 
 auto plugin::cheats::wallhack::render(types::not_null<gui_initializer*> child) -> void {
     auto& cheat_configuration = (*configuration)["cheats"]["wallhack"];
-    bool custom_render = cheat_configuration["custom_render"];
     bool show_bones = cheat_configuration["show_bones"];
 
-    if (!cheat_active || (!custom_render && !show_bones) || game::is_menu_opened())
+    if (!cheat_active || !show_bones || game::is_menu_opened())
         return;
 
     ImDrawList* draw_list = ImGui::GetBackgroundDrawList();
@@ -165,13 +132,10 @@ auto plugin::cheats::wallhack::render(types::not_null<gui_initializer*> child) -
     float font_size = cheat_configuration["font_size"];
     float bone_width = cheat_configuration["bone_width"];
 
-    if (custom_render)
-        samp::net_game::get_server_settings().set_name_tags_render_state(false);
-
     for (const auto& [ player, ped ] : samp::player::get_stream_players()) {
         game::ped game_ped = ped.get_game_ped();
 
-        if (!game_ped.is_on_screen())
+        if (!game_ped.is_on_screen() || player.id == server::spectator::id)
             continue;
 
         types::color color = player.get_color();
@@ -179,8 +143,7 @@ auto plugin::cheats::wallhack::render(types::not_null<gui_initializer*> child) -
         if (color == 0 || color == 0xFFFFFFFF)
             color = ImGui::ColorConvertFloat4ToU32(ImGui::GetStyle().Colors[ImGuiCol_Text]);
 
-        if (custom_render)
-            render_custom_name_tag({ draw_list, font, font_size, color, player, game_ped });
+        render_custom_name_tag({ draw_list, font, font_size, color, player, game_ped });
 
         if (!show_bones)
             continue;

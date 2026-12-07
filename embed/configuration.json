@@ -160,7 +160,6 @@
 
         "wallhack": {
             "use": true,
-            "custom_render": false,
             "show_bones": true,
             "bone_width": 1,
             "font_size": 18

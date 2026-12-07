@@ -59,20 +59,10 @@ private:
     auto render_custom_name_tag(const name_tag_settings_t& settings) const -> void;
     auto render_bones(const bones_settings_t& settings) const -> void;
 public:
-    /// Enable wallhack.
-    static auto enable() -> void;
-    
-    /// Disable wallhack.
-    static auto disable() -> void;
-    
     /// Switch wallhack with depending on the passed state.
     ///
     /// @param when[in] Pass true to enable, false to disable.
     static auto toggle(bool when) -> void;
-
-    /// Update states of the wallhack renderers (custom render,
-    /// SA:MP render) based on the current cheat configuration.
-    static auto update() -> void;
 
     auto register_hotkeys(types::not_null<gui::hotkey_handler*> handler) -> void override;
     auto render(types::not_null<gui_initializer*> child) -> void override;

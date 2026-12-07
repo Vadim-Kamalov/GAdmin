@@ -238,11 +238,6 @@
             "_type": "subsection",
             "_name": "WallHack",
             "_config": "cheats::wallhack",
-            "custom_render": {
-                "_type": "bool",
-                "_name": "ImGui отрисовка",
-                "_config": "cheats::wallhack::custom_render"
-            },
             "show_bones": { "_type": "bool", "_name": "Отображать кости" },
             "font_size": {
                 "_type": "intrange",
