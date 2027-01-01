@@ -1,5 +1,5 @@
 /// GAdmin - Plugin simplifying the work of administrators on the Gambit-RP
-/// Copyright (C) 2023-2026 The Contributors.
+/// Copyright (C) 2023-2027 The Contributors.
 ///
 /// This program is free software: you can redistribute it and/or modify
 /// it under the terms of the GNU General Public License as published by
@@ -185,7 +185,7 @@ auto plugin::plugin_initializer::is_connected_to_valid_server() noexcept -> bool
 plugin::plugin_initializer::plugin_initializer() {
     log::info("plugin::plugin_initializer initialized");
     log::info("| GAdmin v" PROJECT_VERSION " (" COMPILE_INFO ") loaded");
-    log::info("| Copyright (C) 2023-2026 The Contributors");
+    log::info("| Copyright (C) 2023-2027 The Contributors");
 
     std::setlocale(LC_ALL, "Russian_Russia.UTF8");
     create_and_initialize_files();
